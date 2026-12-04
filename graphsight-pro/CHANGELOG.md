@@ -1,23 +1,12 @@
-# graphsight changelog
+# graphsight-pro changelog
 
 ## Unreleased
 
 - Build the offline viewer from its own frontend entry with `npm --prefix frontend run build:viewer`. CI runs the viewer and adapter suites and opens the installed wheel in Chromium on Python 3.10–3.13.
 
-## 0.3.0 — 2026-07-26
+- Read the installed distribution version from package metadata. Correct installation instructions and project links.
+- Typecheck the standalone viewer in CI and run push checks only on main.
 
-- Run diff: select two runs in the history view to see what changed in
-  retrieval — items only in A / only in B, score deltas, usage changes.
-- Server test suite (routes, path-traversal guard, SPA fallback).
+## 0.1.0 — 2026-10-25
 
-## 0.2.0 — 2026-07-25
-
-- History browsing: `graphsight .graphsight/` serves a directory of traces
-  as a clickable run list (`/__runs__.json`, `/__run__/<name>`).
-- Renders the retrieved-vs-used split from schema 0.2 traces.
-
-## 0.1.x — 2026-07-24
-
-- Initial release: bundled Studio UI + stdlib localhost server;
-  `graphsight trace_state.json` opens a trace; `?src=` auto-load;
-  drag-and-drop / paste import page.
+- Initial PyPI release of the standalone viewer with trace import, run history, and run comparison.

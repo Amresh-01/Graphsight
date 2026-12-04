@@ -1,8 +1,8 @@
-# graphsight-langgraph
+# graphsight-pro-langgraph
 
-[![PyPI](https://img.shields.io/pypi/v/graphsight-langgraph.svg)](https://pypi.org/project/graphsight-langgraph/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://pypi.org/project/graphsight-langgraph/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/Kcodess2807/graphsight/blob/main/graphsight-langgraph/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/graphsight-pro-langgraph.svg)](https://pypi.org/project/graphsight-pro-langgraph/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://pypi.org/project/graphsight-pro-langgraph/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/Amresh-01/Graphsight/blob/main/graphsight-pro-adapters/LICENSE)
 
 **See which retrieved documents your agent actually used, and which it ignored.**
 
@@ -25,13 +25,7 @@ your LangGraph agent ──▶ LangGraphTracer ──▶ AgentTrace (v0.2) ─�
 Only dependency: `langchain-core`. No engine, no backend, no account.
 Nothing leaves your machine.
 
-![Graphsight showing a retrieved-but-unused document](https://raw.githubusercontent.com/Kcodess2807/graphsight/main/docs/media/retrieved-vs-used.gif)
-
-*A real run. `PR #101` scored **0.910**, the highest of anything retrieved, and the answer
-never used it. `PR #412` scored **0.340** and is the one that answered.*
-
-**New to Graphsight? Read [Your first trace](https://github.com/Kcodess2807/graphsight/blob/main/docs/FIRST_TRACE.md)**,
-a 10-minute walkthrough with a complete runnable example. This README is the reference.
+Try the [runnable demo agent](https://github.com/Amresh-01/Graphsight/blob/main/graphsight-pro-adapters/example/demo_agent.py).
 
 **Jump to:** [60-second demo](#quickstart-trace-a-github-repo-in-60-seconds) ·
 [trace your own agent](#tracing-your-own-agent) ·
@@ -43,9 +37,9 @@ a 10-minute walkthrough with a complete runnable example. This README is the ref
 ## Installation
 
 ```bash
-pip install graphsight-langgraph            # the tracer
-pip install "graphsight-langgraph[example]" # + langgraph, for the GitHub CLI
-pip install graphsight                      # the local viewer (recommended)
+pip install graphsight-pro-langgraph            # the tracer
+pip install "graphsight-pro-langgraph[example]" # + langgraph, for the GitHub CLI
+pip install graphsight-pro                      # the local viewer (recommended)
 ```
 
 ### Compatibility
@@ -63,7 +57,7 @@ pip install graphsight                      # the local viewer (recommended)
 No setup, no API keys, public repositories don't need a token:
 
 ```bash
-graphsight-github-trace langchain-ai/langgraph "who fixed the recent streaming bugs?"
+graphsight-pro-github-trace langchain-ai/langgraph "who fixed the recent streaming bugs?"
 graphsight graphsight_out/trace_state.json
 ```
 
@@ -72,10 +66,10 @@ the PRs that matched the question, the people who authored them, the issues
 they resolve, every node clickable, scores shown, execution timeline
 included.
 
-### `graphsight-github-trace` reference
+### `graphsight-pro-github-trace` reference
 
 ```
-graphsight-github-trace REPO [QUESTION] [options]
+graphsight-pro-github-trace REPO [QUESTION] [options]
 ```
 
 | Argument | Default | Description |
@@ -283,9 +277,8 @@ stay thin.
 
 ## Links
 
-- Source & issue tracker: [github.com/Kcodess2807/graphsight](https://github.com/Kcodess2807/graphsight)
+- Source: [github.com/Amresh-01/Graphsight](https://github.com/Amresh-01/Graphsight) · [Issues](https://github.com/Amresh-01/Graphsight/issues)
 - The viewer: [graphsight-pro on PyPI](https://pypi.org/project/graphsight-pro/)
-- Beta test script: [BETA.md](https://github.com/Kcodess2807/graphsight/blob/main/BETA.md)
 
 ## License
 

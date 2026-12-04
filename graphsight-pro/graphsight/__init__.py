@@ -8,4 +8,9 @@ Serves the bundled Graphsight Studio UI locally and opens the trace in the
 browser. No backend, no accounts, no network calls beyond localhost.
 """
 
-__version__ = "0.3.1"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("graphsight-pro")
+except PackageNotFoundError:  # Running directly from an uninstalled checkout.
+    __version__ = "unknown"
