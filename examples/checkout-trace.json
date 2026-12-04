@@ -1,0 +1,21 @@
+{
+  "id": "checkout-example",
+  "query": "Which service handles checkout?",
+  "computedAt": "2026-01-01T00:00:00Z",
+  "weights": {"vector": 1, "graph": 0, "intent": "conceptual"},
+  "confidence": {"score": 0.9, "uncertainty": 0, "rationale": "Synthetic example"},
+  "graph": {
+    "nodes": [{
+      "id": "payments",
+      "label": "Payments service",
+      "type": "Service",
+      "active": true,
+      "score": 0.9,
+      "position": {"x": 0, "y": 0},
+      "meta": {"snippet": "The payments service handles checkout."}
+    }],
+    "edges": []
+  },
+  "steps": [],
+  "metrics": {"queryTimeSec": 0.01, "nodesEvaluated": 1}
+}

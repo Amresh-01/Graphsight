@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Build tagged releases from `VERSION` and publish wheels and source distributions to PyPI with provenance.
+
 - Read the installed distribution version from package metadata. Correct installation instructions and project links.
 
 ## 0.1.0 — 2026-10-25

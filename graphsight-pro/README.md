@@ -10,7 +10,7 @@ npm --prefix frontend run build:viewer
 python -m pip install build pytest ./graphsight-pro "./graphsight-pro-adapters[all]"
 python -m pytest graphsight-pro/tests graphsight-pro-adapters/tests
 python -m build graphsight-pro
-graphsight graphsight_out/trace_state.json
+graphsight examples/checkout-trace.json
 ```
 
 The viewer build writes local assets to `graphsight-pro/graphsight/dist`. Rebuild after changing frontend code. The hosted frontend retains its own `npm run build` entry.
