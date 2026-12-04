@@ -1,4 +1,4 @@
-# graphsight
+# graphsight-pro
 
 ### Build the viewer from a checkout
 
@@ -17,7 +17,7 @@ The viewer build writes local assets to `graphsight-pro/graphsight/dist`. Rebuil
 
 [![PyPI](https://img.shields.io/pypi/v/graphsight-pro.svg)](https://pypi.org/project/graphsight-pro/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://pypi.org/project/graphsight-pro/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/Kcodess2807/graphsight/blob/main/graphsight/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/Amresh-01/Graphsight/blob/main/graphsight-pro/LICENSE)
 
 **See which retrieved documents your agent actually used, and which it ignored.**
 
@@ -27,11 +27,6 @@ connected? Most stacks make you dig through logs. Graphsight renders the run
 as an **interactive graph in your browser**, one command, zero dependencies,
 nothing leaves your machine.
 
-![Graphsight showing a retrieved-but-unused document](https://raw.githubusercontent.com/Kcodess2807/graphsight/main/docs/media/retrieved-vs-used.gif)
-
-*A real run. `PR #101` scored **0.910**, the highest of anything retrieved, and the answer
-never used it. `PR #412` scored **0.340** and is the one that answered.*
-
 **Jump to:** [start here](#start-here) ·
 [retrieved vs. used](#retrieved-vs-used) ·
 [usage](#usage) ·
@@ -40,14 +35,13 @@ never used it. `PR #412` scored **0.340** and is the one that answered.*
 
 ## Start here
 
-**New to Graphsight? Read [Your first trace](https://github.com/Kcodess2807/graphsight/blob/main/docs/FIRST_TRACE.md)**,
-a 10-minute walkthrough with a complete runnable example.
+Try the [runnable demo agent](https://github.com/Amresh-01/Graphsight/blob/main/graphsight-pro-adapters/example/demo_agent.py).
 
 `graphsight` is the **viewer**. It needs a trace to open, and the tracer is a separate
 package, so the full path from nothing is three steps:
 
 ```bash
-pip install graphsight graphsight-langgraph
+pip install graphsight-pro graphsight-pro-langgraph
 ```
 
 ```python
@@ -66,7 +60,7 @@ Passing `answer=` is what unlocks the used/ignored split below. Without it, ever
 renders plain and no usage is claimed.
 
 **Already have a trace file?** `graphsight path/to/trace_state.json` opens it directly.
-**Want to see it work before writing any code?** `graphsight-github-trace` builds a real
+**Want to see it work before writing any code?** `graphsight-pro-github-trace` builds a real
 trace from any public GitHub repo, see [Producing traces](#producing-traces).
 
 ## Retrieved vs. used
@@ -131,7 +125,7 @@ trace listed by query and time, one click to open:
 graphsight .graphsight/
 ```
 
-The [graphsight-langgraph](https://pypi.org/project/graphsight-langgraph/)
+The [graphsight-pro-langgraph](https://pypi.org/project/graphsight-pro-langgraph/)
 `capture()` helper appends every agent run there automatically, so your
 debugging history accumulates with zero ceremony, no setup, no database.
 
@@ -161,14 +155,14 @@ share it:
 Graphsight renders any file matching its trace JSON contract. Current
 producers:
 
-- **[graphsight-langgraph](https://pypi.org/project/graphsight-langgraph/)**
+- **[graphsight-pro-langgraph](https://pypi.org/project/graphsight-pro-langgraph/)**
   instruments any [LangGraph](https://github.com/langchain-ai/langgraph)
   agent with a single callback handler, or trace a GitHub repository in one
   command:
 
   ```bash
-  pip install "graphsight-langgraph[example]"
-  graphsight-github-trace langchain-ai/langgraph "who fixed the recent streaming bugs?"
+  pip install "graphsight-pro-langgraph[example]"
+  graphsight-pro-github-trace langchain-ai/langgraph "who fixed the recent streaming bugs?"
   graphsight graphsight_out/trace_state.json
   ```
 
@@ -176,7 +170,7 @@ producers:
   of: GitHub events become a live knowledge graph with typed, timestamped
   edges (`AUTHORED`, `RESOLVES`, `TOUCHES`), queried by a hybrid
   vector + graph router. Its `/api/trace` responses are the same shape. See
-  the [main repository](https://github.com/Kcodess2807/graphsight).
+  the [main repository](https://github.com/Amresh-01/Graphsight).
 
 Adapters for LlamaIndex and raw OpenTelemetry spans are planned; all
 producers emit the same schema and render in this same viewer.
@@ -199,7 +193,7 @@ The minimum contract is small, a JSON object with:
 
 Node positions are computed client-side; emitters never deal with layout.
 The complete schema and a reference emitter live in the
-[graphsight-langgraph source](https://github.com/Kcodess2807/graphsight/tree/main/graphsight-langgraph).
+[graphsight-pro-langgraph source](https://github.com/Amresh-01/Graphsight/tree/main/graphsight-pro-adapters).
 
 ## Security and privacy
 
@@ -215,14 +209,13 @@ The complete schema and a reference emitter live in the
 |---|---|
 | `Address already in use` | Another process holds the port, pass `--port 4631`. |
 | Browser doesn't open | Some environments (SSH, WSL, containers) can't launch one, start with `--no-browser` and open the printed URL yourself. |
-| `Bundled UI missing` error | Broken installation, `pip install --force-reinstall graphsight`. |
+| `Bundled UI missing` error | Broken installation, `pip install --force-reinstall graphsight-pro`. |
 | Page loads but trace doesn't | The JSON didn't match the contract, the import page shows the specific validation error. |
 
 ## Links
 
-- Source & issue tracker: [github.com/Kcodess2807/graphsight](https://github.com/Kcodess2807/graphsight)
-- LangGraph adapter: [graphsight-langgraph on PyPI](https://pypi.org/project/graphsight-langgraph/)
-- Beta test script: [BETA.md](https://github.com/Kcodess2807/graphsight/blob/main/BETA.md)
+- Source: [github.com/Amresh-01/Graphsight](https://github.com/Amresh-01/Graphsight) · [Issues](https://github.com/Amresh-01/Graphsight/issues)
+- LangGraph adapter: [graphsight-pro-langgraph on PyPI](https://pypi.org/project/graphsight-pro-langgraph/)
 
 ## License
 

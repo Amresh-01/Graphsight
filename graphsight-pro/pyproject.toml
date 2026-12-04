@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "graphsight-pro"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Interactive graph viewer for AI agent retrieval traces (LangGraph, LlamaIndex, CrewAI). One command, zero dependencies, nothing leaves your machine."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,7 +28,8 @@ dependencies = []
 
 [project.urls]
 Repository = "https://github.com/Amresh-01/Graphsight"
-Documentation = "https://github.com/Amresh-01/Graphsight"
+Documentation = "https://github.com/Amresh-01/Graphsight/blob/main/graphsight-pro/README.md"
+Issues = "https://github.com/Amresh-01/Graphsight/issues"
 
 [project.scripts]
 graphsight-pro = "graphsight.cli:main"

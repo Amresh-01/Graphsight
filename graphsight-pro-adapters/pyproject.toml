@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "graphsight-pro-langgraph"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Multi-framework agent retrieval tracing (LangGraph, LlamaIndex, CrewAI) rendered as interactive graphs with graphsight-pro."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -29,7 +29,8 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/Amresh-01/Graphsight"
-Documentation = "https://github.com/Amresh-01/Graphsight"
+Documentation = "https://github.com/Amresh-01/Graphsight/blob/main/graphsight-pro-adapters/README.md"
+Issues = "https://github.com/Amresh-01/Graphsight/issues"
 
 [project.optional-dependencies]
 example = ["langgraph>=0.2"]

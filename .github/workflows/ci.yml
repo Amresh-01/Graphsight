@@ -1,5 +1,8 @@
 name: Viewer and adapter CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 
@@ -21,8 +24,21 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run lint
       - run: npm --prefix frontend run build:viewer
       - run: python -m pip install build pytest ./graphsight-pro './graphsight-pro-adapters[all]'
+      - name: Verify installed package versions
+        run: |
+          python - <<'PY'
+          from importlib.metadata import version
+          from pathlib import Path
+          import graphsight
+          import graphsight_langgraph
+
+          expected = Path("VERSION").read_text().strip()
+          assert graphsight.__version__ == version("graphsight-pro") == expected
+          assert graphsight_langgraph.__version__ == version("graphsight-pro-langgraph") == expected
+          PY
       - run: python -m pytest graphsight-pro/tests graphsight-pro-adapters/tests
       - run: python -m build graphsight-pro --outdir "$RUNNER_TEMP/dist"
       - name: Smoke-test installed wheel in Chromium

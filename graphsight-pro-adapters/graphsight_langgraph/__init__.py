@@ -17,6 +17,13 @@
 
 Then browse every run with the viewer: `graphsight-pro .graphsight/`
 """
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("graphsight-pro-langgraph")
+except PackageNotFoundError:  # Running directly from an uninstalled checkout.
+    __version__ = "unknown"
+
 from .capture import capture, save_trace
 from .llamaindex_tracer import LlamaIndexTracer
 from .mapper import to_tracestate

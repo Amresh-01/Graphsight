@@ -97,7 +97,7 @@ def make_server(
     if not (DIST / "index.html").is_file():
         raise SystemExit(
             "Bundled UI missing (graphsight/dist/). This is a packaging "
-            "error. Reinstall graphsight."
+            "error. Run pip install --force-reinstall graphsight-pro."
         )
     handler = partial(
         type(
