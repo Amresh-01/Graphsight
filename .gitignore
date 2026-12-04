@@ -45,3 +45,8 @@ scratch/
 node_modules/
 dist/
 .DS_Store
+
+# Generated backend data and trace exports
+/backend/*.sqlite3
+/backend/tenant_data/
+/graphsight_out/
