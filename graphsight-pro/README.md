@@ -1,5 +1,20 @@
 # graphsight
 
+### Build the viewer from a checkout
+
+From the repository root, use Node 22 and a Python virtual environment:
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build:viewer
+python -m pip install build pytest ./graphsight-pro "./graphsight-pro-adapters[all]"
+python -m pytest graphsight-pro/tests graphsight-pro-adapters/tests
+python -m build graphsight-pro
+graphsight graphsight_out/trace_state.json
+```
+
+The viewer build writes local assets to `graphsight-pro/graphsight/dist`. Rebuild after changing frontend code. The hosted frontend retains its own `npm run build` entry.
+
 [![PyPI](https://img.shields.io/pypi/v/graphsight-pro.svg)](https://pypi.org/project/graphsight-pro/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://pypi.org/project/graphsight-pro/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/Kcodess2807/graphsight/blob/main/graphsight/LICENSE)

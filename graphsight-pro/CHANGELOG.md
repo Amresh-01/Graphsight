@@ -1,5 +1,9 @@
 # graphsight changelog
 
+## Unreleased
+
+- Build the offline viewer from its own frontend entry with `npm --prefix frontend run build:viewer`. CI runs the viewer and adapter suites and opens the installed wheel in Chromium on Python 3.10–3.13.
+
 ## 0.3.0 — 2026-07-26
 
 - Run diff: select two runs in the history view to see what changed in
